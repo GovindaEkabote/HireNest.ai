@@ -20,7 +20,7 @@
 
     <modules>
         <module>HireNest_Cloud</module>
-        <module> HireNest_Services</module>
+        <module>HireNest_Services</module>
         <module>HireNest_Common_lib</module>
     </modules>
 
@@ -42,11 +42,11 @@
                 <scope>import</scope>
             </dependency>
 
-<!--            <dependency>-->
-<!--                <groupId>com.hirenest.ai</groupId>-->
-<!--                <artifactId>job-portal-common</artifactId>-->
-<!--                <version>${project.version}</version>-->
-<!--            </dependency>-->
+            <dependency>
+                <groupId>com.hirenest.ai</groupId>
+                <artifactId>job-portal-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>

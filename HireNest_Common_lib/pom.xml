@@ -36,6 +36,16 @@
             <scope>annotationProcessor</scope>
         </dependency>
 
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
     </dependencies>
 
     <build>
@@ -51,3 +61,5 @@
     </build>
 
 </project>
+
+<!--2.02-->
