@@ -1,6 +1,7 @@
 package com.hirenest.ai.dto.request;
 
 import com.hirenest.ai.domain.UserRole;
+import com.hirenest.ai.domain.UserStatus;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -28,4 +29,5 @@ public class SignupRequest {
 
     @NotNull(message = "User role is required")
     private UserRole userRole;
+
 }
