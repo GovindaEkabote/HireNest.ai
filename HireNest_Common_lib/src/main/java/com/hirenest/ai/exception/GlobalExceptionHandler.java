@@ -57,6 +57,24 @@ public class GlobalExceptionHandler {
                 .body(problem);
     }
 
+    @ExceptionHandler(ExistException.class)
+    public ResponseEntity<ProblemDetail> handleExistException(
+            ExistException existException,
+            HttpServletRequest request
+    ){
+
+        ProblemDetail problem = createProblem(
+                HttpStatus.CONFLICT,
+                "Already Exists",
+                existException.getMessage(),
+                "CONFLICT",
+                request
+        );
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(problem);
+    }
+
     @ExceptionHandler(DuplicateException.class)
     public ResponseEntity<ProblemDetail> handleDuplicateException(
             DuplicateException duplicateException,
