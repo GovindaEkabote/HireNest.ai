@@ -1,6 +1,8 @@
 package com.hirenest.ai.controller;
 
 
+import com.hirenest.ai.dto.request.LoginRequest;
+import com.hirenest.ai.dto.request.RefreshRequest;
 import com.hirenest.ai.dto.request.SignupRequest;
 import com.hirenest.ai.dto.request.UserResponse;
 import com.hirenest.ai.dto.response.AuthResponse;
@@ -52,5 +54,31 @@ public class AuthController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+
+    @PostMapping("/login")
+    @Operation(
+            summary = "login",
+            description = "Authenticate user and generate JWT"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "User logged in successfully"
+    )
+    public ResponseEntity<AuthResponse> login(
+            @RequestBody @Valid LoginRequest request
+    ) throws Exception{
+        AuthResponse authResponse = authService.login(request);
+        return ResponseEntity.ok(authResponse);
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refreshToken(
+            @RequestBody RefreshRequest request) {
+
+        return ResponseEntity.ok(
+                authService.refreshToken(request)
+        );
     }
 }

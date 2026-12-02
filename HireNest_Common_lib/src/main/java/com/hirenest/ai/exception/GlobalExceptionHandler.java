@@ -75,6 +75,25 @@ public class GlobalExceptionHandler {
                 .body(problem);
     }
 
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<ProblemDetail> badCredentialsException(
+            ExistException existException,
+            HttpServletRequest request
+    ){
+
+        ProblemDetail problem = createProblem(
+                HttpStatus.BAD_REQUEST,
+                "Bad Request",
+                existException.getMessage(),
+                "CONFLICT",
+                request
+        );
+        return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(problem);
+    }
+
+
     @ExceptionHandler(DuplicateException.class)
     public ResponseEntity<ProblemDetail> handleDuplicateException(
             DuplicateException duplicateException,
