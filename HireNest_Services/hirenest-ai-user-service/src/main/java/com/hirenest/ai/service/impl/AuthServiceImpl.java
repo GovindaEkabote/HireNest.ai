@@ -7,9 +7,7 @@ import com.hirenest.ai.dto.request.LoginRequest;
 import com.hirenest.ai.dto.request.RefreshRequest;
 import com.hirenest.ai.dto.request.SignupRequest;
 import com.hirenest.ai.dto.response.AuthResponse;
-import com.hirenest.ai.exception.BadCredentialsException;
 import com.hirenest.ai.exception.ExistException;
-import com.hirenest.ai.exception.NotFound;
 import com.hirenest.ai.mapper.UserMapper;
 import com.hirenest.ai.model.RefreshToken;
 import com.hirenest.ai.model.User;
@@ -18,12 +16,10 @@ import com.hirenest.ai.security.CustomUserDetailsService;
 import com.hirenest.ai.security.JwtProvider;
 import com.hirenest.ai.service.AuthService;
 import com.hirenest.ai.service.RefreshTokenService;
-import io.jsonwebtoken.security.Password;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -99,6 +95,7 @@ public class AuthServiceImpl implements AuthService {
                 .jwtToken(token)
                 .refreshToken(refreshToken)
                 .message("User logged in successfully")
+                .response(UserMapper.toResponse(user))
                 .build();
 
     }

@@ -1,8 +1,5 @@
 package com.hirenest.ai.dto.response;
 
-import com.hirenest.ai.dto.request.UserResponse;
-import lombok.Data;
-
 import lombok.*;
 
 @Getter

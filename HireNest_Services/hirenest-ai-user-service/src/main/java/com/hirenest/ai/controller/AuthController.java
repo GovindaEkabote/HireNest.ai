@@ -4,7 +4,6 @@ package com.hirenest.ai.controller;
 import com.hirenest.ai.dto.request.LoginRequest;
 import com.hirenest.ai.dto.request.RefreshRequest;
 import com.hirenest.ai.dto.request.SignupRequest;
-import com.hirenest.ai.dto.request.UserResponse;
 import com.hirenest.ai.dto.response.AuthResponse;
 import com.hirenest.ai.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;

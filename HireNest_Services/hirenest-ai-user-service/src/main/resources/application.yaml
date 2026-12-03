@@ -1,3 +1,4 @@
+
 server:
   port: 8081
 
@@ -18,10 +19,22 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/hirenest_user
     username: postgres
-    password: MyNewPassword123
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: govinda.ekabote.dev@gmail.com
+    password: hanylfvpzvgivhbm
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 security:
   jwt:
-    secret: ${JWT_SECRET}
+    secret: dkfmlkdsfmldsmfldmfldmsflmdsdfnbdjfhbdskjfbdkjsfbdsjkfbdjkbfkjsdfb
     expiration: 900000

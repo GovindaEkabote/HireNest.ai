@@ -1,10 +1,8 @@
-package com.hirenest.ai.dto.request;
+package com.hirenest.ai.dto.response;
 
 import com.hirenest.ai.domain.UserRole;
 import com.hirenest.ai.domain.UserStatus;
 import lombok.Builder;
-import lombok.Data;
-import lombok.RequiredArgsConstructor;
 
 import java.time.LocalDateTime;
 
