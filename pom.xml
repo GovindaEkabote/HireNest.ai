@@ -14,8 +14,15 @@
     <groupId>com.hirenest.ai</groupId>
     <artifactId>job-portal-system</artifactId>
     <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
     <name>hirenest.ai</name>
     <description>AI-Based Job Search Application Using a Multi-Module Microservices Architecture.</description>
+
+    <modules>
+        <module>HireNest_Cloud</module>
+        <module>HireNest_Services</module>
+        <module>HireNest_Common_lib</module>
+    </modules>
 
     <properties>
         <java.version>21</java.version>
@@ -35,17 +42,20 @@
                 <scope>import</scope>
             </dependency>
 
-<!--            <dependency>-->
-<!--                <groupId>com.hirenest.ai</groupId>-->
-<!--                <artifactId>job-portal-common</artifactId>-->
-<!--                <version>${project.version}</version>-->
-<!--            </dependency>-->
-
+            <dependency>
+                <groupId>com.hirenest.ai</groupId>
+                <artifactId>job-portal-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+                <version>2.8.13</version>
+            </dependency>
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>
                 <artifactId>jjwt-api</artifactId>
                 <version>${jjwt.version}</version>
-                <scope>runtime</scope>
             </dependency>
             <dependency>
                 <groupId>io.jsonwebtoken</groupId>
