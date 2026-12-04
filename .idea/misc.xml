@@ -7,6 +7,7 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Cloud/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Services/pom.xml" />
+        <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-company-service/pom.xml" />
       </list>
     </option>
   </component>
