@@ -23,6 +23,7 @@
     <modules>
         <module>hirenest-ai-user-service</module>
         <module>hirenest-ai-company-service</module>
+        <module>hirenest-ai-job-service</module>
     </modules>
 
 </project>
