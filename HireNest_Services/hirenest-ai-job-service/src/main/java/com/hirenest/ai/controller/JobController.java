@@ -488,7 +488,7 @@ public class JobController {
             @PathVariable Long id,
             @RequestHeader("X-User-Id") Long employerId
     ) throws Exception {
-
+                jobService.deleteJob(id,employerId);
         return ResponseEntity.ok(
                 new APIResponse("Job Deleted Successfully", true)
         );
