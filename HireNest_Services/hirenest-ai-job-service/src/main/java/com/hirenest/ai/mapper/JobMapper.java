@@ -15,6 +15,7 @@ import com.hirenest.ai.service.JobTagService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -23,11 +24,12 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class JobMapper {
 
-   private static JobCategoryService jobCategoryService;
-   private static JobSkillService jobSkillService;
-   private static JobTagService jobTagService;
+   private final JobCategoryService jobCategoryService;
+   private final JobSkillService jobSkillService;
+   private final JobTagService jobTagService;
+   private final JobSkillMapper jobSkillMapper;
 
-    public static Job toEntity(Long employId, JobRequest request){
+    public  Job toEntity(Long employId, JobRequest request){
         if(request == null){
             return null;
         }
@@ -62,6 +64,7 @@ public class JobMapper {
                 .category(category)
                 .skills(jobSkills)
                 .tabs(jobTags)
+                .active(true)
                 .salaryRange(
                         request.getSalaryRange() == null ? null :
                                 SalaryRange.builder()
@@ -69,6 +72,8 @@ public class JobMapper {
                                         .maxSalary(request.getSalaryRange().getMaxSalary())
                                         .build()
                 )
+                .responsibilities(request.getResponsibilities())
+                .requirements(request.getRequirements())
                 .jobType(request.getJobType())
                 .workMode(request.getWorkMode())
                 .experienceLevel(request.getExperienceLevel())
@@ -76,35 +81,62 @@ public class JobMapper {
                 .openings(request.getOpenings())
                 .applicationDeadLine(request.getApplicationDeadLine())
                 .expires(request.getExpires())
+                .publishedAt(LocalDateTime.now())
                 .build();
     }
 
-    public static JobResponse toResponse(Job job, CompanyResponse companyResponse){
-        if (job == null){
+
+    public JobResponse toResponse(
+            Job job,
+            CompanyResponse companyResponse
+    ) {
+
+        if (job == null) {
             return null;
         }
 
-        Set<JobSkillResponse> jobSkills=  job.getSkills() == null
-                ?Collections.emptySet() : job.getSkills().stream().map(
-                        JobSkillMapper::toResponse
-        ).collect(Collectors.toSet());
+        Set<JobSkillResponse> jobSkills =
+                job.getSkills() == null
+                        ? Collections.emptySet()
+                        : job.getSkills().stream()
+                        .map(jobSkillMapper::toResponse)
+                        .collect(Collectors.toSet());
 
-        Set<JobTagResponse> jobTags = job.getTabs() == null
-                ? Collections.emptySet()
-                : job.getTabs().stream().map(
-                        JobTagMapper::toResponse
-        ).collect(Collectors.toSet());
+        Set<JobTagResponse> jobTags =
+                job.getTabs() == null
+                        ? Collections.emptySet()
+                        : job.getTabs().stream()
+                        .map(JobTagMapper::toResponse)
+                        .collect(Collectors.toSet());
 
         return JobResponse.builder()
+
+                // Basic information
                 .id(job.getId())
                 .title(job.getTitle())
                 .description(job.getDescription())
+                .requirements(job.getRequirements())
                 .responsibilities(job.getResponsibilities())
                 .benefits(job.getBenefits())
+
+                // Employer and company
+                .employerId(job.getEmployerId())
                 .company(companyResponse)
-                .category(JobCategoryMapper.toCategoryResponse(job.getCategory(),false))
+
+                // Category
+                .category(
+                        job.getCategory() == null
+                                ? null
+                                : JobCategoryMapper.toCategoryResponse(
+                                job.getCategory(), false
+                        )
+                )
+
+                // Skills and tags
                 .skills(jobSkills)
                 .tabs(jobTags)
+
+                // Job location
                 .jobLocation(
                         job.getJobLocation() == null ? null :
                                 JobLocationResponse.builder()
@@ -115,6 +147,8 @@ public class JobMapper {
                                         .zipCode(job.getJobLocation().getZipCode())
                                         .build()
                 )
+
+                // Salary range
                 .salaryRange(
                         job.getSalaryRange() == null ? null :
                                 SalaryRangeResponse.builder()
@@ -122,23 +156,33 @@ public class JobMapper {
                                         .maxSalary(job.getSalaryRange().getMaxSalary())
                                         .build()
                 )
+
+                // Job configuration
                 .jobType(job.getJobType())
                 .workMode(job.getWorkMode())
                 .experienceLevel(job.getExperienceLevel())
                 .status(job.getStatus())
                 .openings(job.getOpenings())
+
+                // Application dates
                 .applicationDeadLine(job.getApplicationDeadLine())
                 .expires(job.getExpires())
+
+                // Status
                 .active(job.getActive())
+
+                // Audit timestamps
                 .createdAt(job.getCreatedAt())
                 .updatedAt(job.getUpdatedAt())
                 .publishedAt(job.getPublishedAt())
                 .closedAt(job.getClosedAt())
+
                 .build();
     }
 
 
-    public static Job updateEntity(Job job, JobRequest request) {
+
+    public  Job updateEntity(Job job, JobRequest request) {
 
         JobCategory category = jobCategoryService.getCategoryEntityById(request.getCategoryId());
 

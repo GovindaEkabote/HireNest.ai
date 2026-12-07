@@ -14,6 +14,7 @@ import com.hirenest.ai.service.JobService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,12 +26,13 @@ import java.util.stream.Collectors;
 public class JobServiceImpl  implements JobService {
 
     private final JobRepository jobRepository;
+    private final JobMapper jobMapper;
 
     @Override
     public JobResponse createJob(Long employerId, JobRequest request) {
 
         // todo: Fetch company by employer id..
-        Job job = JobMapper.toEntity(employerId, request);
+        Job job = jobMapper.toEntity(employerId, request);;
         Job savedJob = jobRepository.save(job);
         return convertToResponse(savedJob);
     }
@@ -67,11 +69,12 @@ public class JobServiceImpl  implements JobService {
                 () -> new NotFound("Job Not Found")
         );
         assertEmployer(job,employerId);
-        JobMapper.updateEntity(job,request);
+        jobMapper.updateEntity(job,request);
         return convertToResponse(jobRepository.save(job));
     }
 
     @Override
+    @Transactional
     public JobResponse publishJob(Long jobId, Long employerId) throws Exception {
         Job job = jobRepository.findById(jobId).orElseThrow(
                 () -> new NotFound("Job Not Found")
@@ -112,6 +115,7 @@ public class JobServiceImpl  implements JobService {
     }
 
     @Override
+    @Transactional
     public List<JobResponse> getAllJobsAdmin() {
         return jobRepository.findAll()
                 .stream().map(
@@ -125,7 +129,7 @@ public class JobServiceImpl  implements JobService {
                 .id(savedJob.getCompanyId())
                 .build();
 
-        return JobMapper.toResponse(savedJob, companyResponse);
+        return jobMapper.toResponse(savedJob, companyResponse);
     }
 
     private void assertEmployer(Job job, Long employerId) throws Exception {

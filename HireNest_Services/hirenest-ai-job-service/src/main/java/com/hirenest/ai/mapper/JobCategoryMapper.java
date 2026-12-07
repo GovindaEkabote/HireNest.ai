@@ -16,7 +16,8 @@ public class JobCategoryMapper {
 
         List<JobCategoryResponse> responses = null;
 
-        if (includeChildren){
+        if (includeChildren && (category.getSubCategories() != null && !category.getSubCategories().isEmpty()))
+        {
             category.getSubCategories()
                     .stream()
                     .map(sub -> toCategoryResponse(sub,false))
@@ -26,7 +27,9 @@ public class JobCategoryMapper {
         return JobCategoryResponse.builder()
                 .id(category.getId())
                 .name(category.getName())
+                .slug(category.getSlug())
                 .description(category.getDescription())
+                .active(category.getActive())
                 .iconUrl(category.getIconUrl())
                 .parentId(category.getParent() != null? category.getParent().getId() : null)
                 .parentName(category.getParent() != null ? category.getParent().getName() : null)

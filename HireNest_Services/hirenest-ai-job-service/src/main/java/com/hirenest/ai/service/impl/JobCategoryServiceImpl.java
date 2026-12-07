@@ -11,6 +11,7 @@ import com.hirenest.ai.service.JobCategoryService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -36,6 +37,7 @@ public class JobCategoryServiceImpl implements JobCategoryService {
         JobCategory category = JobCategory.builder()
                 .name(request.getName())
                 .description(request.getDescription())
+                .active(true)
                 .slug(slug)
                 .iconUrl(request.getIconUrl())
                 .parent(parent)
@@ -54,6 +56,7 @@ public class JobCategoryServiceImpl implements JobCategoryService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public JobCategoryResponse getCategoryById(Long id) {
         JobCategory category = getCategoryEntityById(id);
         return JobCategoryMapper.toCategoryResponse(category,true);

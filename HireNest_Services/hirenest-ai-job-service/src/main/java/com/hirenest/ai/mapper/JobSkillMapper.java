@@ -5,14 +5,16 @@ import com.hirenest.ai.dto.response.JobSkillResponse;
 import com.hirenest.ai.model.JobSkill;
 import com.hirenest.ai.repository.JobSkillRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 
 
 @RequiredArgsConstructor
+@Component
 public class JobSkillMapper {
 
-    private static JobSkillRepository jobSkillRepository;
+    private final JobSkillRepository jobSkillRepository;
 
-    public static JobSkill toEntity(JobSkillRequest request){
+    public  JobSkill toEntity(JobSkillRequest request){
 
         if (request == null){
             return null;
@@ -23,15 +25,17 @@ public class JobSkillMapper {
         return JobSkill.builder()
                 .name(request.getName())
                 .slug(slug)
+                .active(true)
                 .category(request.getCategory())
                 .build();
     }
 
-    public static JobSkillResponse toResponse(JobSkill  jobSkill){
+    public  JobSkillResponse toResponse(JobSkill  jobSkill){
 
         if (jobSkill == null){
             return null;
         }
+
 
         return JobSkillResponse.builder()
                 .id(jobSkill.getId())
@@ -44,7 +48,7 @@ public class JobSkillMapper {
                 .build();
     }
 
-    public static JobSkill updateEntity(JobSkill jobSkill, JobSkillRequest request){
+    public  JobSkill updateEntity(JobSkill jobSkill, JobSkillRequest request){
         if (request.getName() != null){
             jobSkill.setName(request.getName());
         }
@@ -55,7 +59,7 @@ public class JobSkillMapper {
         return jobSkill;
     }
 
-    private static String generateUniqueSlug(String name) {
+    private String generateUniqueSlug(String name) {
 
         String base = name.toLowerCase()
                 .replaceAll("[^a-z0-9\\s-]", "")

@@ -23,6 +23,7 @@ import java.util.stream.Collectors;
 public class JobSkillServiceImpl implements JobSkillService {
 
     private final JobSkillRepository jobSkillRepository;
+    private final JobSkillMapper jobSkillMapper;
 
     @Override
     public JobSkillResponse createSkill(JobSkillRequest jobSkillRequest) {
@@ -30,16 +31,16 @@ public class JobSkillServiceImpl implements JobSkillService {
             throw new ExistException("Job Skill already Exist.."+ jobSkillRequest.getName());
     }
 
-        JobSkill jobSkill = JobSkillMapper.toEntity(jobSkillRequest);
+        JobSkill jobSkill = jobSkillMapper.toEntity(jobSkillRequest);
         JobSkill saved = jobSkillRepository.save(jobSkill);
-        return JobSkillMapper.toResponse(saved);
+        return jobSkillMapper.toResponse(saved);
     }
 
     @Override
     public List<JobSkillResponse> getAllSkills() {
-        return jobSkillRepository.findAll()
+        return jobSkillRepository.findByActiveTrue()
                 .stream()
-                .map(JobSkillMapper::toResponse)
+                .map(jobSkillMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
@@ -49,7 +50,7 @@ public class JobSkillServiceImpl implements JobSkillService {
                 .orElseThrow(
                         () -> new NotFound("Job Skill Not Found")
                 );
-        return JobSkillMapper.toResponse(jobSkill);
+        return jobSkillMapper.toResponse(jobSkill);
     }
 
     @Override
@@ -63,8 +64,8 @@ public class JobSkillServiceImpl implements JobSkillService {
        ){
            throw new ExistException("Skill already Exist");
        }
-       JobSkill  updateSkill = JobSkillMapper.updateEntity(jobSkill, request);
-        return JobSkillMapper.toResponse(updateSkill);
+       JobSkill  updateSkill = jobSkillMapper.updateEntity(jobSkill, request);
+        return jobSkillMapper.toResponse(updateSkill);
     }
 
     @Override

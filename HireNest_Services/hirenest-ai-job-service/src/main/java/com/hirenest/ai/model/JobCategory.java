@@ -25,7 +25,7 @@ public class JobCategory {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @Column(nullable = false)
+    @Column(unique = true, nullable = false)
     private String slug;
 
     private String description;
