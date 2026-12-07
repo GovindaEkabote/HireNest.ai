@@ -2,23 +2,46 @@ package com.hirenest.ai.mapper;
 
 import com.hirenest.ai.domain.JobStatus;
 import com.hirenest.ai.dto.request.JobRequest;
-import com.hirenest.ai.dto.response.CompanyResponse;
-import com.hirenest.ai.dto.response.JobLocationResponse;
-import com.hirenest.ai.dto.response.JobResponse;
-import com.hirenest.ai.dto.response.SalaryRangeResponse;
+import com.hirenest.ai.dto.response.*;
 import com.hirenest.ai.model.Job;
+import com.hirenest.ai.model.JobCategory;
+import com.hirenest.ai.model.JobSkill;
+import com.hirenest.ai.model.JobTag;
 import com.hirenest.ai.model.embeddable.JobLocation;
 import com.hirenest.ai.model.embeddable.SalaryRange;
-import org.springframework.context.annotation.Configuration;
+import com.hirenest.ai.service.JobCategoryService;
+import com.hirenest.ai.service.JobSkillService;
+import com.hirenest.ai.service.JobTagService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.stream.Collectors;
+
 @Component
+@RequiredArgsConstructor
 public class JobMapper {
+
+   private static JobCategoryService jobCategoryService;
+   private static JobSkillService jobSkillService;
+   private static JobTagService jobTagService;
 
     public static Job toEntity(Long employId, JobRequest request){
         if(request == null){
             return null;
         }
+
+        JobCategory category = jobCategoryService.getCategoryEntityById(request.getCategoryId());
+
+        Set<JobSkill> jobSkills= request.getSkillId() != null ?
+                jobSkillService.getSkillsByIds(request.getSkillId()) :
+                Collections.emptySet();
+
+        Set<JobTag> jobTags = request.getTagIds() != null ?
+                jobTagService.getTagsByIds(request.getTagIds()) :
+                Collections.emptySet();
+
         return Job.builder()
                 .title(request.getTitle())
                 .description(request.getDescription())
@@ -36,9 +59,9 @@ public class JobMapper {
                                         .zipCode(request.getJobLocation().getZipCode())
                                         .build()
                 )
-//                .category(request.getCategoryId())
-//                .skills(request.getSkillId())
-//                .tabs(request.getTagIds())
+                .category(category)
+                .skills(jobSkills)
+                .tabs(jobTags)
                 .salaryRange(
                         request.getSalaryRange() == null ? null :
                                 SalaryRange.builder()
@@ -61,6 +84,17 @@ public class JobMapper {
             return null;
         }
 
+        Set<JobSkillResponse> jobSkills=  job.getSkills() == null
+                ?Collections.emptySet() : job.getSkills().stream().map(
+                        JobSkillMapper::toResponse
+        ).collect(Collectors.toSet());
+
+        Set<JobTagResponse> jobTags = job.getTabs() == null
+                ? Collections.emptySet()
+                : job.getTabs().stream().map(
+                        JobTagMapper::toResponse
+        ).collect(Collectors.toSet());
+
         return JobResponse.builder()
                 .id(job.getId())
                 .title(job.getTitle())
@@ -68,9 +102,9 @@ public class JobMapper {
                 .responsibilities(job.getResponsibilities())
                 .benefits(job.getBenefits())
                 .company(companyResponse)
-//                .category(job.getCategoty())
-//                .skills(job.getSkillId())
-//                .tabs(job.getTagIds())
+                .category(JobCategoryMapper.toCategoryResponse(job.getCategory(),false))
+                .skills(jobSkills)
+                .tabs(jobTags)
                 .jobLocation(
                         job.getJobLocation() == null ? null :
                                 JobLocationResponse.builder()
@@ -106,6 +140,18 @@ public class JobMapper {
 
     public static Job updateEntity(Job job, JobRequest request) {
 
+        JobCategory category = jobCategoryService.getCategoryEntityById(request.getCategoryId());
+
+        Set<JobSkill> jobSkills= request.getSkillId() != null ?
+                jobSkillService.getSkillsByIds(request.getSkillId()) :
+                Collections.emptySet();
+
+        Set<JobTag> jobTags = request.getTagIds() != null ?
+                jobTagService.getTagsByIds(request.getTagIds()) :
+                Collections.emptySet();
+
+
+
         if (job == null || request == null) {
             return job;
         }
@@ -130,17 +176,17 @@ public class JobMapper {
             job.setBenefits(request.getBenefits());
         }
 
-//        if (request.getCategoryId() != null) {
-//            job.setCategoryId(request.getCategoryId());
-//        }
-//
-//        if (request.getSkillId() != null) {
-//            job.setSkillId(request.getSkillId());
-//        }
-//
-//        if (request.getTagIds() != null) {
-//            job.setTagIds(request.getTagIds());
-//        }
+        if (request.getCategoryId() != null) {
+            job.setCategory(category);
+        }
+
+        if (request.getSkillId() != null) {
+            job.setSkills(jobSkills);
+        }
+
+        if (request.getTagIds() != null) {
+            job.setTabs(jobTags);
+        }
 
         if (request.getJobLocation() != null) {
             job.setJobLocation(

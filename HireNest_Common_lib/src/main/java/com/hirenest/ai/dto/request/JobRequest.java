@@ -1,14 +1,11 @@
 package com.hirenest.ai.dto.request;
 
 import com.hirenest.ai.domain.ExperienceLevel;
-import com.hirenest.ai.domain.JobStatus;
 import com.hirenest.ai.domain.JobType;
 import com.hirenest.ai.domain.WorkMode;
 import com.hirenest.ai.dto.response.CompanyResponse;
-import com.hirenest.ai.dto.response.CompanySummaryResponse;
 import com.hirenest.ai.dto.response.JobLocationResponse;
 import com.hirenest.ai.dto.response.SalaryRangeResponse;
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.time.LocalDate;

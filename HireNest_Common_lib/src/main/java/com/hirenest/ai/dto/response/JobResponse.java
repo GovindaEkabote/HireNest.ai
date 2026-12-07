@@ -8,6 +8,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Getter
 @Setter
@@ -26,11 +27,11 @@ public class JobResponse {
     private Long employerId;
     private CompanyResponse company;
 
-//    private JobCategory category;
-//
-//    private Set<JobSkill> skills;
-//
-//    private Set<JobTab> tabs;
+    private JobCategoryResponse category;
+
+    private Set<JobSkillResponse> skills;
+
+    private Set<JobTagResponse> tabs;
 
     private JobLocationResponse  jobLocation;
 

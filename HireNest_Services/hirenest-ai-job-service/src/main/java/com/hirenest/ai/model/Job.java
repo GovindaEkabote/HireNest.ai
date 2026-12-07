@@ -13,6 +13,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Set;
 
 @Entity
 @Table(name = "job")
@@ -45,11 +46,14 @@ public class Job {
     @Column(nullable = false)
     private Long employerId;
 
-//    private JobCategory category;
-//
-//    private Set<JobSkill> skills;
-//
-//    private Set<JobTab> tabs;
+    @ManyToOne
+    private JobCategory category;
+
+    @ManyToMany
+    private Set<JobSkill> skills;
+
+    @ManyToMany
+    private Set<JobTag> tabs;
 
     @Embedded
     private JobLocation jobLocation;
