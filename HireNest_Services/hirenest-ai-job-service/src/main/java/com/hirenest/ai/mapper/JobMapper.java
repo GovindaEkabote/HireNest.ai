@@ -85,7 +85,6 @@ public class JobMapper {
                 .build();
     }
 
-
     public JobResponse toResponse(
             Job job,
             CompanyResponse companyResponse
@@ -179,8 +178,6 @@ public class JobMapper {
 
                 .build();
     }
-
-
 
     public  Job updateEntity(Job job, JobRequest request) {
 
