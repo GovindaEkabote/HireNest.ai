@@ -56,6 +56,7 @@ public class EducationController {
             @PathVariable Long resumeId,
             @RequestHeader("User-X-Id") Long candidateId
     ){
+        educationService.deleteEducation(educationId,resumeId,candidateId);
         return ResponseEntity.ok(
                 new APIResponse("Work Education Deleted Successfully", true)
         );

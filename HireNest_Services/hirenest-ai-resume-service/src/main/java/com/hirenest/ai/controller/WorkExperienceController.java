@@ -54,6 +54,7 @@ public class WorkExperienceController {
             @PathVariable Long workExperienceId,
             @RequestHeader("User-X-Id") Long candidateId
     ){
+        workExperienceService.deleteWorkExperience(resumeId, workExperienceId, candidateId);
        return ResponseEntity.ok(
                new APIResponse("Work Experience Deleted Successfully", true)
        );

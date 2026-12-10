@@ -57,6 +57,7 @@ public class ResumeSkillController {
             @PathVariable Long resumeId,
             @RequestHeader("User-X-Id") Long candidateId
     ){
+        resumeSkillService.deleteSkill(skillId, resumeId,candidateId);
         return ResponseEntity.ok(
                 new APIResponse("Work Experience Deleted Successfully", true)
         );

@@ -57,6 +57,7 @@ public class EducationServiceImpl implements EducationService {
 
     @Override
     public Education getEducationEntity(Long educationId) {
+
         return educationRepository.findById(educationId)
                 .orElseThrow(
                         () -> new NotFound("Education Details Deleted Successfully..")
