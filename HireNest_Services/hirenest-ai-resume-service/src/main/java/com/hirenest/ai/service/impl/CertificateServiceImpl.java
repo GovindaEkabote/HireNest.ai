@@ -34,7 +34,7 @@ public class CertificateServiceImpl implements CertificateService {
         assertOwner(resume, candidateId);
 
         Certificate certificate =
-                certificateMapper.toEntity(resumeId, request);
+                toEntity(resumeId, request);
 
         Certificate saved = certificateRepository.save(certificate);
 
@@ -101,5 +101,23 @@ public class CertificateServiceImpl implements CertificateService {
         if (!certificate.getResume().getId().equals(resumeId)) {
             throw new NotFound("Certificate Details Not Found");
         }
+    }
+
+    private Certificate toEntity(Long resumeId, CertificateRequest request) {
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request == null){
+            return null;
+        }
+        return Certificate.builder()
+                .resume(resume)
+                .name(request.getName())
+                .issuingOrganization(request.getIssuingOrganization())
+                .expirationDate(request.getExpirationDate())
+                .credentialId(request.getCredentialId())
+                .credentialUrl(request.getCredentialUrl())
+                .description(request.getDescription())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
     }
 }

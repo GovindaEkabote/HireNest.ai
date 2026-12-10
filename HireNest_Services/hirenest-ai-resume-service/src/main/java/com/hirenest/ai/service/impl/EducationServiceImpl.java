@@ -27,7 +27,7 @@ public class EducationServiceImpl implements EducationService {
     public EducationResponse create(Long resumeId, Long candidateId, EducationRequest request) {
         Resume resume= resumeService.getResumeEntity(resumeId);
         assertOwner(resume, candidateId);
-        Education education= educationMapper.toEntity(resumeId, request);
+        Education education= toEntity(resumeId, request);
         Education saved = educationRepository.save(education);
         return educationMapper.toResponse(saved);
     }
@@ -68,5 +68,26 @@ public class EducationServiceImpl implements EducationService {
         if (!resume.getCandidateId().equals(candidateId)){
             throw new NotFound("Resume Not Found");
         }
+    }
+
+    private Education toEntity(Long resumeId, EducationRequest request){
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request == null){
+            return null;
+        }
+
+        return Education.builder()
+                .resume(resume)
+                .institutionName(request.getInstitutionName())
+                .degree(request.getDegree())
+                .fieldOfStudy(request.getFieldOfStudy())
+                .grade(request.getGrade())
+                .startDate(request.getStartDate())
+                .endDate(request.getEndDate())
+                .isCurrentlyStudying(Boolean.TRUE.equals(request.getIsCurrentlyStudying()))
+                .description(request.getDescription())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
     }
 }

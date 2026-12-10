@@ -8,7 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "education")
+@Table(name = "language")
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder

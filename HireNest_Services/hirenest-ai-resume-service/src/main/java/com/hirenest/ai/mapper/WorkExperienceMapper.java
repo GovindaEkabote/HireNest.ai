@@ -14,31 +14,7 @@ import java.util.List;
 @Configuration
 public class WorkExperienceMapper {
 
-    private final ResumeService resumeService;
 
-    public  WorkExperience toEntity(Long resumeId,  WorkExperienceRequest request){
-
-        Resume resume = resumeService.getResumeEntity(resumeId);
-
-        if (request==null){
-            return null;
-        }
-
-        return WorkExperience.builder()
-                .resume(resume)
-                .companyName(request.getCompanyName())
-                .companyLogoUrl(request.getCompanyLogoUrl())
-                .jobTitle(request.getJobTitle())
-                .employmentType(request.getEmploymentType())
-                .location(request.getLocation())
-                .startDate(request.getStartDate())
-                .endDate(request.getEndDate())
-                .isCurrentJob(true)
-                .technologies(request.getTechnologies() != null ? request.getTechnologies() : List.of())
-                .description(request.getDescription())
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
 
     public WorkExperienceResponse toResponse(WorkExperience workExperience){
         if (workExperience == null){

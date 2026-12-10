@@ -37,7 +37,7 @@ public class ResumeController {
         return ResponseEntity.ok(resumeService.getMyResumeById(resumeId,candidateId));
     }
 
-    @GetMapping("/{my}")
+    @GetMapping("/my/{candidateId}")
     public ResponseEntity<List<ResumeResponse>> getMyResumes(
             @RequestHeader("X-User-Id") Long candidateId
     ){

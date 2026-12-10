@@ -12,6 +12,7 @@ import com.hirenest.ai.service.ResumeService;
 import com.hirenest.ai.service.WorkExperienceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -27,12 +28,13 @@ public class WorkExperienceServiceImpl implements WorkExperienceService {
     public WorkExperienceResponse addWorkExperience(Long resumeId, Long candidateId, WorkExperienceRequest request) {
         Resume resume= resumeService.getResumeEntity(resumeId);
         assertOwner(resume, candidateId);
-        WorkExperience workExperience= workExperienceMapper.toEntity(resumeId, request);
+        WorkExperience workExperience= toEntity(resumeId, request);
         WorkExperience saved = workExperienceRepository.save(workExperience);
         return workExperienceMapper.toResponse(saved);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<WorkExperienceResponse> getWorkExperiences(Long resumeId) {
 
         return workExperienceRepository.findByResumeIdOrderByDisplayOrderAsc(resumeId)
@@ -68,4 +70,29 @@ public class WorkExperienceServiceImpl implements WorkExperienceService {
             throw new NotFound("Resume Not Found");
         }
     }
+
+    private WorkExperience toEntity(Long resumeId,  WorkExperienceRequest request){
+
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request==null){
+            return null;
+        }
+
+        return WorkExperience.builder()
+                .resume(resume)
+                .companyName(request.getCompanyName())
+                .companyLogoUrl(request.getCompanyLogoUrl())
+                .jobTitle(request.getJobTitle())
+                .employmentType(request.getEmploymentType())
+                .location(request.getLocation())
+                .startDate(request.getStartDate())
+                .endDate(request.getEndDate())
+                .isCurrentJob(true)
+                .technologies(request.getTechnologies() != null ? request.getTechnologies() : List.of())
+                .description(request.getDescription())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
+    }
+
 }

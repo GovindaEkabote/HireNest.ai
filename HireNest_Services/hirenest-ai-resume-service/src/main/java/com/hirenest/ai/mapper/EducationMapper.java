@@ -15,29 +15,6 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class EducationMapper {
 
-    private final ResumeService resumeService;
-
-    public Education toEntity(Long resumeId, EducationRequest request){
-        Resume resume = resumeService.getResumeEntity(resumeId);
-
-        if (request == null){
-            return null;
-        }
-
-        return Education.builder()
-                .resume(resume)
-                .institutionName(request.getInstitutionName())
-                .degree(request.getDegree())
-                .fieldOfStudy(request.getFieldOfStudy())
-                .grade(request.getGrade())
-                .startDate(request.getStartDate())
-                .endDate(request.getEndDate())
-                .isCurrentlyStudying(Boolean.TRUE.equals(request.getIsCurrentlyStudying()))
-                .description(request.getDescription())
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
-
     public EducationResponse toResponse(Education education){
         if (education == null){
             return  null;

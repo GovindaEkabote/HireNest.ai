@@ -46,6 +46,7 @@ public class Education {
     @Builder.Default
     private Boolean isCurrentlyStudying =false;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     private Integer displayOrder=0;

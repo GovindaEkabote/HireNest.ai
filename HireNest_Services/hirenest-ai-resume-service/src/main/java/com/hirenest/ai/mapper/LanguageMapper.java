@@ -13,23 +13,6 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class LanguageMapper {
 
-    private final ResumeService resumeService;
-
-    public Language toEntity(Long resumeId, LanguageRequest request){
-        Resume resume = resumeService.getResumeEntity(resumeId);
-
-        if (request == null){
-            return null;
-        }
-
-        return Language.builder()
-                .resume(resume)
-                .languageName(request.getLanguageName())
-                .proficiency(request.getProficiency())
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
-
     public LanguageResponse toResponse(Language language){
         if (language == null){
             return null;

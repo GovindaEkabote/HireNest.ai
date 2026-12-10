@@ -3,6 +3,7 @@ package com.hirenest.ai.service.impl;
 import com.hirenest.ai.dto.request.ResumeSkillRequest;
 import com.hirenest.ai.dto.response.ResumeSkillResponse;
 import com.hirenest.ai.exception.NotFound;
+import com.hirenest.ai.mapper.ResumeSkillMapper;
 import com.hirenest.ai.model.Resume;
 import com.hirenest.ai.model.ResumeSkill;
 import com.hirenest.ai.repository.ResumeSkillRepository;
@@ -33,14 +34,14 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
                 .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
                 .build();
         ResumeSkill saved = resumeSkillRepository.save(skill);
-        return toResponse(saved);
+        return ResumeSkillMapper.toResponse(saved);
     }
 
     @Override
     public List<ResumeSkillResponse> getResumeSkills(Long resumeId) {
         return resumeSkillRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
                 .stream()
-                .map(this::toResponse)
+                .map(ResumeSkillMapper::toResponse)
                 .toList();
     }
 
@@ -55,7 +56,7 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
         if (request.getDisplayOrder() != null){
             skill.setDisplayOrder(request.getDisplayOrder());
         }
-        return toResponse(resumeSkillRepository.save(skill));
+        return ResumeSkillMapper.toResponse(resumeSkillRepository.save(skill));
     }
 
     @Override
@@ -80,16 +81,5 @@ public class ResumeSkillServiceImpl implements ResumeSkillService {
         }
     }
 
-    private ResumeSkillResponse toResponse(ResumeSkill skill){
-        if (skill == null){
-            return null;
-        }
-        return ResumeSkillResponse.builder()
-                .Id(skill.getId())
-                .skillName(skill.getSkillName())
-                .proficiencyLevel(skill.getProficiencyLevel())
-                .yearOfExperience(skill.getYearOfExperience())
-                .displayOrder(skill.getDisplayOrder())
-                .build();
-    }
+
 }

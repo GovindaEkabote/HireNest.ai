@@ -27,7 +27,7 @@ public class AwardServiceImpl implements AwardService {
     public AwardResponse createAward(Long resumeId, Long candidateId, AwardRequest request) {
         Resume resume= resumeService.getResumeEntity(resumeId);
         assertOwner(resume, candidateId);
-        Award award =awardMapper.toEntity(resumeId, request);
+        Award award = toEntity(resumeId, request);
         Award saved = awardRepository.save(award);
         return awardMapper.toResponse(saved);
     }
@@ -67,5 +67,22 @@ public class AwardServiceImpl implements AwardService {
         if (!resume.getCandidateId().equals(candidateId)){
             throw new NotFound("Resume Not Found");
         }
+    }
+
+    private Award toEntity(Long resumeId, AwardRequest request){
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request == null){
+            return null;
+        }
+
+        return Award.builder()
+                .resume(resume)
+                .title(request.getTitle())
+                .issuer(request.getIssuer())
+                .awardDate(request.getAwardDate())
+                .description(request.getDescription())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
     }
 }

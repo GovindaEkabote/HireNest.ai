@@ -26,11 +26,11 @@ public class ResumeResponse {
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
-//    private List<WorkExperienceResponse> workExperienceResponses;
-//    private List<EducationResponse> educationResponses;
-//    private List<ResumeSkillResponse> skillResponses;
-//    private List<ProjectResponse> projectResponses;
-//    private List<CertificationResponse> certificationResponses;
-//    private List<AwardResponse> awardResponses;
-//    private List<LanguageResponse> languageResponses;
+    private List<WorkExperienceResponse> workExperienceResponses;
+    private List<EducationResponse> educationResponses;
+    private List<ResumeSkillResponse> skillResponses;
+    private List<ProjectResponse> projectResponses;
+    private List<CertificateResponse> certificationResponses;
+    private List<AwardResponse> awardResponses;
+    private List<LanguageResponse> languageResponses;
 }

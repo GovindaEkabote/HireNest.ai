@@ -26,7 +26,7 @@ public class LanguageServiceImpl implements LanguageService {
     public LanguageResponse addLanguage(Long resumeId, Long candidateId, LanguageRequest request) {
         Resume resume= resumeService.getResumeEntity(resumeId);
         assertOwner(resume, candidateId);
-        Language language = languageMapper.toEntity(resumeId,request);
+        Language language = toEntity(resumeId,request);
         Language save = languageRepository.save(language);
         return languageMapper.toResponse(save);
     }
@@ -90,5 +90,20 @@ public class LanguageServiceImpl implements LanguageService {
         if (!resume.getCandidateId().equals(candidateId)){
             throw new NotFound("Resume Not Found");
         }
+    }
+
+    private Language toEntity(Long resumeId, LanguageRequest request){
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request == null){
+            return null;
+        }
+
+        return Language.builder()
+                .resume(resume)
+                .languageName(request.getLanguageName())
+                .proficiency(request.getProficiency())
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
     }
 }

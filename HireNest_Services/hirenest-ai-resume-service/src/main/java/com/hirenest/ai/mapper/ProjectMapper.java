@@ -12,27 +12,6 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class ProjectMapper {
 
-    private final ResumeService resumeService;
-
-    public Project toEntity(Long resumeId, ProjectRequest request){
-        Resume resume = resumeService.getResumeEntity(resumeId);
-
-        if (request == null){
-            return null;
-        }
-
-        return Project.builder()
-                .resume(resume)
-                .title(request.getTitle())
-                .description(request.getDescription())
-                .technologies(request.getTechnologies())
-                .projectUrl(request.getProjectUrl())
-                .sourceCodeUrl(request.getSourceCodeUrl())
-                .startDate(request.getStartDate())
-                .isOngoing(Boolean.TRUE.equals(request.getIsOngoing()))
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
 
     public ProjectResponse toResponse(Project project){
         if (project == null){

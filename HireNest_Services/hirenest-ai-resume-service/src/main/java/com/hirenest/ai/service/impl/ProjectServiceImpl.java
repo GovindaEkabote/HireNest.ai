@@ -12,6 +12,7 @@ import com.hirenest.ai.service.ResumeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -28,14 +29,15 @@ public class ProjectServiceImpl implements ProjectService {
     public ProjectResponse createProject(Long resumeId, Long candidateId, ProjectRequest request) {
         Resume resume= resumeService.getResumeEntity(resumeId);
         assertOwner(resume, candidateId);
-        Project project = projectMapper.toEntity(resumeId,request);
+        Project project = toEntity(resumeId,request);
         Project saved = projectRepository.save(project);
         return projectMapper.toResponse(saved);
     }
 
     @Override
-    public List<ProjectResponse> getProjectDetails(Long projectId) {
-        return projectRepository.findByResume_IdOrderByDisplayOrderAsc(projectId)
+    @Transactional
+    public List<ProjectResponse> getProjectDetails(Long resumeId) {
+        return projectRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
                 .stream()
                 .map(projectMapper::toResponse)
                 .toList();
@@ -68,5 +70,25 @@ public class ProjectServiceImpl implements ProjectService {
         if (!resume.getCandidateId().equals(candidateId)){
             throw new NotFound("Resume Not Found");
         }
+    }
+
+    private Project toEntity(Long resumeId, ProjectRequest request){
+        Resume resume = resumeService.getResumeEntity(resumeId);
+
+        if (request == null){
+            return null;
+        }
+
+        return Project.builder()
+                .resume(resume)
+                .title(request.getTitle())
+                .description(request.getDescription())
+                .technologies(request.getTechnologies())
+                .projectUrl(request.getProjectUrl())
+                .sourceCodeUrl(request.getSourceCodeUrl())
+                .startDate(request.getStartDate())
+                .isOngoing(Boolean.TRUE.equals(request.getIsOngoing()))
+                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
+                .build();
     }
 }

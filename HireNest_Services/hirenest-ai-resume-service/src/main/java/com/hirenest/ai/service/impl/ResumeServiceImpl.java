@@ -1,13 +1,12 @@
 package com.hirenest.ai.service.impl;
 
 import com.hirenest.ai.dto.request.CreateResumeRequest;
-import com.hirenest.ai.dto.response.PersonalInfoResponse;
-import com.hirenest.ai.dto.response.ResumeResponse;
+import com.hirenest.ai.dto.response.*;
 import com.hirenest.ai.exception.NotFound;
-import com.hirenest.ai.mapper.ResumeMapper;
+import com.hirenest.ai.mapper.*;
 import com.hirenest.ai.model.PersonalInfo;
 import com.hirenest.ai.model.Resume;
-import com.hirenest.ai.repository.ResumeRepository;
+import com.hirenest.ai.repository.*;
 import com.hirenest.ai.service.ResumeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -20,6 +19,21 @@ import java.util.stream.Collectors;
 public class ResumeServiceImpl implements ResumeService {
 
     private final ResumeRepository resumeRepository;
+    private final WorkExperienceRepository workExperienceRepository;
+    private final EducationRepository educationRepository;
+    private final ProjectRepository projectRepository;
+    private final LanguageRepository languageRepository;
+    private final AwardRepository awardRepository;
+    private final CertificateRepository certificateRepository;
+    private final ResumeSkillRepository resumeSkillRepository;
+
+    private final  WorkExperienceMapper workExperienceMapper;
+    private final EducationMapper educationMapper;
+    private final ProjectMapper projectMapper;
+    private final LanguageMapper languageMapper;
+    private final AwardMapper awardMapper;
+    private final CertificateMapper certificateMapper;
+
 
     @Override
     public ResumeResponse createResume(Long candidateId, CreateResumeRequest request) {
@@ -55,6 +69,10 @@ public class ResumeServiceImpl implements ResumeService {
         assertOwner(resume,candidateId);
 
         PersonalInfo personalInfo = resume.getPersonalInfo();
+
+        if (personalInfo == null) {
+            personalInfo = new PersonalInfo();
+        }
 
         if (response.getFirstName()!=null){
             personalInfo.setFirstName(response.getFirstName());
@@ -137,11 +155,56 @@ public class ResumeServiceImpl implements ResumeService {
     }
 
     private ResumeResponse buildFullResponse(Resume resume){
-        return ResumeMapper.toResponse(resume);
+
+        Long resumeId = resume.getId();
+
+        List<WorkExperienceResponse> workExperienceResponses = workExperienceRepository.findByResumeIdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(workExperienceMapper::toResponse)
+                .toList();
+
+        List<EducationResponse> educationResponses = educationRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(educationMapper::toResponse)
+                .toList();
+
+        List<ResumeSkillResponse> skillResponses = resumeSkillRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(ResumeSkillMapper::toResponse)
+                .toList();
+
+        List<ProjectResponse> projectResponses = projectRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(projectMapper::toResponse)
+                .toList();
+
+        List<LanguageResponse> languageResponses = languageRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(languageMapper::toResponse)
+                .toList();
+
+        List<AwardResponse> awardResponses = awardRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(awardMapper::toResponse)
+                .toList();
+
+        List<CertificateResponse>certificateResponses = certificateRepository.findByResume_IdOrderByDisplayOrderAsc(resumeId)
+                .stream()
+                .map(certificateMapper::toResponse)
+                .toList();
+        return ResumeMapper.toResponse(resume,
+                workExperienceResponses,
+                educationResponses,
+                skillResponses,
+                projectResponses,
+                languageResponses,
+                awardResponses,
+                certificateResponses
+                );
     }
 
     private void assertOwner(Resume resume, Long candidateId) {
-        if (resume.getCandidateId().equals(candidateId)){
+        if (!resume.getCandidateId().equals(candidateId)){
             throw new NotFound("Resume Not Found with this"+resume);
         }
     }

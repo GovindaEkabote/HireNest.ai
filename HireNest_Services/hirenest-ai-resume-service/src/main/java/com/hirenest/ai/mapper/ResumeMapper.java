@@ -3,12 +3,12 @@ package com.hirenest.ai.mapper;
 import com.hirenest.ai.domain.ResumeTemplate;
 import com.hirenest.ai.domain.ResumeVisibility;
 import com.hirenest.ai.dto.request.CreateResumeRequest;
-import com.hirenest.ai.dto.response.PersonalInfoResponse;
-import com.hirenest.ai.dto.response.ResumeResponse;
+import com.hirenest.ai.dto.response.*;
 import com.hirenest.ai.model.PersonalInfo;
 import com.hirenest.ai.model.Resume;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class ResumeMapper {
 
@@ -28,7 +28,16 @@ public class ResumeMapper {
                 .build();
     }
 
-    public static ResumeResponse toResponse(Resume resume){
+    public static ResumeResponse toResponse(
+            Resume resume,
+            List<WorkExperienceResponse> workExperienceResponses,
+            List<EducationResponse> educationResponses,
+            List<ResumeSkillResponse> skillResponses,
+            List<ProjectResponse> projectResponses,
+            List<LanguageResponse> languageResponses,
+            List<AwardResponse> awardResponses,
+            List<CertificateResponse>certificateResponses
+    ){
 
         if (resume == null){
             return null;
@@ -43,6 +52,13 @@ public class ResumeMapper {
                 .isDefault(resume.getIsDefault())
                 .personalInfo(ResumeMapper.toPersonalResponse(resume.getPersonalInfo()))
                 .summary(resume.getSummary())
+                .workExperienceResponses(workExperienceResponses)
+                .educationResponses(educationResponses)
+                .skillResponses(skillResponses)
+                .projectResponses(projectResponses)
+                .languageResponses(languageResponses)
+                .awardResponses(awardResponses)
+                .certificationResponses(certificateResponses)
                 .completionScore(resume.getCompletionScore())
                 .createdAt(resume.getCreatedAt())
                 .updatedAt(resume.getUpdatedAt())

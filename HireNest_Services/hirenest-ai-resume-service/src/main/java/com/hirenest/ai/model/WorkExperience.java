@@ -51,8 +51,9 @@ public class WorkExperience {
 
     private String description;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.LAZY)
     private List<String> technologies= new ArrayList<>();
+
     @Column(nullable = false)
     private Integer displayOrder=0;
 

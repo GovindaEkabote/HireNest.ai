@@ -19,6 +19,7 @@ public class EducationRequest {
     @NotBlank
     private String degree;
 
+
     private String fieldOfStudy;
     private String grade;
 

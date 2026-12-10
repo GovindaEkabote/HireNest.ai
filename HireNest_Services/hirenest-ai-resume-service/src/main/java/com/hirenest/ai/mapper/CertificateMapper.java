@@ -12,26 +12,6 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class CertificateMapper {
 
-    private final ResumeService resumeService;
-
-    public Certificate toEntity(Long resumeId, CertificateRequest request) {
-        Resume resume = resumeService.getResumeEntity(resumeId);
-
-        if (request == null){
-            return null;
-        }
-        return Certificate.builder()
-                .resume(resume)
-                .name(request.getName())
-                .issuingOrganization(request.getIssuingOrganization())
-                .expirationDate(request.getExpirationDate())
-                .credentialId(request.getCredentialId())
-                .credentialUrl(request.getCredentialUrl())
-                .description(request.getDescription())
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
-
     public CertificateResponse toResponse(Certificate certificate) {
         if (certificate == null){
             return null;

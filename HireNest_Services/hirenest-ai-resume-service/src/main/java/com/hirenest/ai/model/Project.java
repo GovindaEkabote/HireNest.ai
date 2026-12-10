@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
 @Entity
 @Table(name = "project")
 @NoArgsConstructor
@@ -27,16 +28,19 @@ public class Project {
     @JoinColumn(nullable = false)
     private Resume resume;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 255)
     private String title;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
-    @ElementCollection
-    private List<String> technologies=new ArrayList<>();
+    @ElementCollection(fetch = FetchType.LAZY)
+    private List<String> technologies = new ArrayList<>();
 
+    @Column(length = 2048)
     private String projectUrl;
 
+    @Column(length = 2048)
     private String sourceCodeUrl;
 
     @Column(nullable = false)
@@ -48,16 +52,13 @@ public class Project {
     @Builder.Default
     private Boolean isOngoing = false;
 
-    private Integer displayOrder=0;
+    private Integer displayOrder = 0;
 
     @Column(nullable = false, updatable = false)
     @CreationTimestamp
     private LocalDateTime createdAt;
 
-    @Column(nullable = false, updatable = false)
+    @Column(nullable = false)
     @UpdateTimestamp
     private LocalDateTime updatedAt;
-
-    // 11:38
-
 }

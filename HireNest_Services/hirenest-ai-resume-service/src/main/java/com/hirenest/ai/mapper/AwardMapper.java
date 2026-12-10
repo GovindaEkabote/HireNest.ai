@@ -13,24 +13,8 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class AwardMapper {
 
-    private final ResumeService resumeService;
 
-    public Award toEntity(Long resumeId, AwardRequest request){
-        Resume resume = resumeService.getResumeEntity(resumeId);
 
-        if (request == null){
-            return null;
-        }
-
-        return Award.builder()
-                .resume(resume)
-                .title(request.getTitle())
-                .issuer(request.getIssuer())
-                .awardDate(request.getAwardDate())
-                .description(request.getDescription())
-                .displayOrder(request.getDisplayOrder() != null ? request.getDisplayOrder() : 0)
-                .build();
-    }
 
     public AwardResponse toResponse(Award award){
         if (award == null){
