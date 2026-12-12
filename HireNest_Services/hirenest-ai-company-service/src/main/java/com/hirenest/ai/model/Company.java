@@ -29,6 +29,7 @@ public class Company {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
+
     @Column(nullable = false, unique = true, length = 150)
     private String name;
 

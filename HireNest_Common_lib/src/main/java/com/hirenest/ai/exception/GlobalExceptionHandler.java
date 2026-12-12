@@ -56,6 +56,20 @@ public class GlobalExceptionHandler {
                 .status(HttpStatus.NOT_FOUND)
                 .body(problem);
     }
+    @ExceptionHandler(AlreadyAppliedException.class)
+    public ResponseEntity<ProblemDetail> handleAlreadyAppliedException(NotFound exception,
+                                                           HttpServletRequest request){
+        ProblemDetail problem = createProblem(
+                HttpStatus.ALREADY_REPORTED,
+                "Already Applied ",
+                exception.getMessage(),
+                "ALREADY_REPORTED",
+                request
+        );
+        return ResponseEntity
+                .status(HttpStatus.ALREADY_REPORTED)
+                .body(problem);
+    }
 
     @ExceptionHandler(ExistException.class)
     public ResponseEntity<ProblemDetail> handleExistException(

@@ -25,6 +25,7 @@
         <module>hirenest-ai-company-service</module>
         <module>hirenest-ai-job-service</module>
         <module>hirenest-ai-resume-service</module>
+        <module>hirenest-ai-job-portal-service</module>
     </modules>
 
 </project>
