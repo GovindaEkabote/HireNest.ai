@@ -1,6 +1,5 @@
 package com.hirenest.ai.hirenest_ai_job_portal_service.controller;
 
-import com.hirenest.ai.domain.ApplicationStatus;
 import com.hirenest.ai.dto.request.ApplicationRequest;
 import com.hirenest.ai.dto.request.CompanyApplicationFilterRequest;
 import com.hirenest.ai.dto.request.UpdateApplicationStatusRequest;
@@ -9,7 +8,6 @@ import com.hirenest.ai.dto.response.APIResponse;
 import com.hirenest.ai.dto.response.ApplicationResponse;
 import com.hirenest.ai.hirenest_ai_job_portal_service.service.ApplicationService;
 import jakarta.validation.Valid;
-import jakarta.websocket.server.PathParam;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -103,7 +101,6 @@ public class ApplicationController {
     ) throws Exception {
         return ResponseEntity.ok(applicationService.toggleStar(applicationId, employerId));
     }
-
 
     @DeleteMapping("/{id}")
     public ResponseEntity<APIResponse> deleteApplication(
