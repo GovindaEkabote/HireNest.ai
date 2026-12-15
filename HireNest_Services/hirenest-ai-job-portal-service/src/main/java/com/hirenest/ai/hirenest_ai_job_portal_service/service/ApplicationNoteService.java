@@ -10,7 +10,7 @@ public interface ApplicationNoteService {
     ApplicationNoteResponse addNote(
             Long applicationId,
             Long employerId,
-            ApplicationNoteRequest request);
+            ApplicationNoteRequest request) throws Exception;
 
 
     List<ApplicationNoteResponse> getNoteByApplication(
@@ -22,6 +22,6 @@ public interface ApplicationNoteService {
             Long applicationId,
             Long noteId,
             Long employerId
-    );
+    ) throws Exception;
 
 }
