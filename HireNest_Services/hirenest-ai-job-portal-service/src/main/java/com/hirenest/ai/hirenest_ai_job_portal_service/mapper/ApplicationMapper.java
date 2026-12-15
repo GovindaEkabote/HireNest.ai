@@ -1,11 +1,15 @@
 package com.hirenest.ai.hirenest_ai_job_portal_service.mapper;
 
+import com.hirenest.ai.domain.ApplicationStatus;
 import com.hirenest.ai.dto.request.ApplicationRequest;
 import com.hirenest.ai.dto.response.ApplicationResponse;
 import com.hirenest.ai.dto.response.CompanyResponse;
 import com.hirenest.ai.dto.response.JobResponse;
 import com.hirenest.ai.dto.response.UserResponse;
 import com.hirenest.ai.hirenest_ai_job_portal_service.model.Application;
+import com.hirenest.ai.hirenest_ai_job_portal_service.model.ApplicationNote;
+
+import java.util.List;
 
 public class ApplicationMapper {
 
@@ -25,6 +29,7 @@ public class ApplicationMapper {
                 .companyId(companyId)
                 .employerId(employerId)
                 .resumeId(request.getResumeId())
+                .status(ApplicationStatus.PENDING)
                 .coverLetter(request.getCoverLetter())
                 .availableFrom(request.getAvailableFrom())
                 .build();
@@ -32,7 +37,7 @@ public class ApplicationMapper {
 
     public static ApplicationResponse toResponse(
             Application application,
-//             List<ApplicationNote> notes,
+             List<ApplicationNote> notes,
              JobResponse job,
              CompanyResponse company,
             UserResponse candidate
@@ -51,7 +56,7 @@ public class ApplicationMapper {
                 .expectedSalary(application.getExpectedSalary())
                 .availableFrom(application.getAvailableFrom())
                 .isStarred(application.getIsStarred())
-//                .notes(toNoteResponseList(notes))
+                .notes(notes.stream().map(ApplicationNoteMapper::toResponse).toList())
                 .withdrawnAt(application.getWithdrawnAt())
                 .withdrawnReason(application.getWithdrawnReason())
                 .appliedAt(application.getAppliedAt())
@@ -61,5 +66,3 @@ public class ApplicationMapper {
     }
 
 }
-
-// 13.43

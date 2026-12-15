@@ -4,14 +4,13 @@ import com.hirenest.ai.domain.ApplicationStatus;
 import com.hirenest.ai.dto.request.ApplicationRequest;
 import com.hirenest.ai.dto.request.CompanyApplicationFilterRequest;
 import com.hirenest.ai.dto.request.WithdrawApplicationRequest;
-import com.hirenest.ai.dto.response.ApplicationResponse;
-import com.hirenest.ai.dto.response.CompanyResponse;
-import com.hirenest.ai.dto.response.JobResponse;
-import com.hirenest.ai.dto.response.UserResponse;
+import com.hirenest.ai.dto.response.*;
 import com.hirenest.ai.exception.AlreadyAppliedException;
 import com.hirenest.ai.exception.NotFound;
 import com.hirenest.ai.hirenest_ai_job_portal_service.mapper.ApplicationMapper;
 import com.hirenest.ai.hirenest_ai_job_portal_service.model.Application;
+import com.hirenest.ai.hirenest_ai_job_portal_service.model.ApplicationNote;
+import com.hirenest.ai.hirenest_ai_job_portal_service.repository.ApplicationNoteRepository;
 import com.hirenest.ai.hirenest_ai_job_portal_service.repository.ApplicationRepository;
 import com.hirenest.ai.hirenest_ai_job_portal_service.repository.ApplicationSpecification;
 import com.hirenest.ai.hirenest_ai_job_portal_service.service.ApplicationService;
@@ -26,6 +25,7 @@ import java.util.List;
 public class ApplicationServiceImpl implements ApplicationService {
 
     private final ApplicationRepository applicationRepository;
+    private final ApplicationNoteRepository applicationNoteRepository;
 
     @Override
     public ApplicationResponse createApplication(Long candidateId, ApplicationRequest request) {
@@ -166,9 +166,12 @@ public class ApplicationServiceImpl implements ApplicationService {
         UserResponse candidate = UserResponse.builder()
                 .id(application.getCandidateId())
                 .build();
+        List<ApplicationNote> notes=
+                applicationNoteRepository.findByApplicationId(application.getId());
 
         return ApplicationMapper.toResponse(
                 application,
+                notes,
                 job,
                 company,
                 candidate
@@ -195,6 +198,4 @@ public class ApplicationServiceImpl implements ApplicationService {
             throw new Exception("Your are not the owner for this application");
         }
     }
-
-    // 14:24
 }

@@ -6,6 +6,7 @@ import lombok.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 
 @Getter
@@ -32,7 +33,7 @@ public class ApplicationResponse {
 
     private Boolean isStarred;
 
-    // List<ApplicationNotResponse> notes;
+     List<ApplicationNoteResponse> notes;
 
     private LocalDateTime withdrawnAt;
     private String withdrawnReason;
