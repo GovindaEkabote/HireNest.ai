@@ -12,6 +12,7 @@
         <module name="hirenest-ai-job-service" />
         <module name="hirenest-ai-user-service" />
         <module name="hirenest-ai-company-service" />
+        <module name="hirenest-ai-job-portal-preferences" />
       </profile>
       <profile name="Annotation profile for hirenest.ai" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
@@ -31,6 +32,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="demo" options="" />
       <module name="hirenest-ai-company-service" options="-parameters" />
+      <module name="hirenest-ai-job-portal-preferences" options="-parameters" />
       <module name="hirenest-ai-job-portal-service" options="-parameters" />
       <module name="hirenest-ai-job-service" options="-parameters" />
       <module name="hirenest-ai-resume-service" options="-parameters" />
