@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: hirenest-ai-api-gateway
+
+  config:
+    import: configserver:http://localhost:8888
+
+
+#   16.52

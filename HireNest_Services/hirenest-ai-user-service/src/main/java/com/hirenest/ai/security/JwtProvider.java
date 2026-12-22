@@ -2,7 +2,6 @@ package com.hirenest.ai.security;
 
 import javax.crypto.SecretKey;
 
-import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -10,7 +9,6 @@ import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
@@ -49,7 +47,6 @@ public class JwtProvider{
                 .issuedAt(now)
                 .expiration(expiryDate)
                 .claim("email", authentication.getName())
-                .claim("Authorities", roles)
                 .claim("Authorities", roles)
                 .claim("userID", userID)
                 .signWith(key)

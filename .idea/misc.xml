@@ -12,6 +12,9 @@
         <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-resume-service/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-job-portal-service/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-job-portal-preferences/pom.xml" />
+        <option value="$PROJECT_DIR$/HireNest_Cloud/hirenest-ai-service-registry/pom.xml" />
+        <option value="$PROJECT_DIR$/HireNest_Cloud/hirenest-ai-config-server/pom.xml" />
+        <option value="$PROJECT_DIR$/HireNest_Cloud/hirenest-ai-api-gateway/pom.xml" />
       </list>
     </option>
   </component>

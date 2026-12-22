@@ -102,13 +102,13 @@ public class JobController {
             )
     })
     public ResponseEntity<JobResponse> createJob(
-            @RequestHeader("X-User-Id") Long employerId,
+            @RequestHeader("X-User-Id") Long userId,
             @RequestBody JobRequest request
     ) {
         return ResponseEntity.status(
                 HttpStatus.CREATED
         ).body(
-                jobService.createJob(employerId, request)
+                jobService.createJob(userId, request)
         );
     }
 

@@ -18,7 +18,9 @@
     </description>
 
     <modules>
-        <!---->
+        <module>hirenest-ai-service-registry</module>
+        <module>hirenest-ai-config-server</module>
+        <module>hirenest-ai-api-gateway</module>
     </modules>
 
 </project>

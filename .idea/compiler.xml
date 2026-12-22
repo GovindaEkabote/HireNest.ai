@@ -8,10 +8,13 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="job-portal-common" />
+        <module name="hirenest-ai-api-gateway" />
+        <module name="hirenest-ai-user-service" />
+        <module name="hirenest-ai-config-server" />
+        <module name="hirenest-ai-company-service" />
+        <module name="hirenest-ai-service-registry" />
         <module name="hirenest-ai-resume-service" />
         <module name="hirenest-ai-job-service" />
-        <module name="hirenest-ai-user-service" />
-        <module name="hirenest-ai-company-service" />
         <module name="hirenest-ai-job-portal-preferences" />
       </profile>
       <profile name="Annotation profile for hirenest.ai" enabled="true">
@@ -31,11 +34,14 @@
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="demo" options="" />
+      <module name="hirenest-ai-api-gateway" options="-parameters" />
       <module name="hirenest-ai-company-service" options="-parameters" />
+      <module name="hirenest-ai-config-server" options="-parameters" />
       <module name="hirenest-ai-job-portal-preferences" options="-parameters" />
       <module name="hirenest-ai-job-portal-service" options="-parameters" />
       <module name="hirenest-ai-job-service" options="-parameters" />
       <module name="hirenest-ai-resume-service" options="-parameters" />
+      <module name="hirenest-ai-service-registry" options="-parameters" />
       <module name="hirenest-ai-user-service" options="-parameters" />
       <module name="job-portal-common" options="-parameters" />
       <module name="job-portal-system" options="" />
