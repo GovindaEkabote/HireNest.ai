@@ -15,7 +15,6 @@ import org.springframework.web.servlet.function.RouterFunction;
 import org.springframework.web.servlet.function.ServerRequest;
 import org.springframework.web.servlet.function.ServerResponse;
 
-import java.nio.file.AccessDeniedException;
 
 @Configuration
 public class RouteConfig {
@@ -111,7 +110,7 @@ public class RouteConfig {
     public RouterFunction<ServerResponse> jobPortalPreferencesServiceRoutes(){
         return GatewayRouterFunctions
                 .route("job-portal-preferences-service-routes")
-                .route(RequestPredicates.path("/api/v1/**"), HandlerFunctions.http())
+                .route(RequestPredicates.path("/api/v1/preferences/**"), HandlerFunctions.http())
                 .filter(LoadBalancerFilterFunctions.lb("HIRENEST-AI-JOB-PORTAL-PREFERENCES"))
                 .before(this::jwtAuthFilter)
                 .build();
@@ -136,14 +135,17 @@ public class RouteConfig {
                 .build();
     }
 
-//    @Bean
-//    public RouterFunction<ServerResponse> aiRoutes(){
-//        return GatewayRouterFunctions
-//                .route("auth-routes")
-//                .route(RequestPredicates.path("/api/v1/ai/**"), HandlerFunctions.http())
-//                .filter(LoadBalancerFilterFunctions.lb("HIRENEST-AI-USER-SERVICE"))
-//                .build();
-//    }
+    @Bean
+    public RouterFunction<ServerResponse> aiRoutes(){
+        return GatewayRouterFunctions
+                .route("ai-routes")
+                .route(RequestPredicates.path("/api/v1/ai/**")
+                                .or(RequestPredicates.path("/api/v1/resume/**")),
+                        HandlerFunctions.http())
+                .filter(LoadBalancerFilterFunctions.lb("HIRENEST-AI-SERVICE"))
+                .before(this::jwtAuthFilter)
+                .build();
+    }
 
     private ServerRequest jwtAuthFilter(ServerRequest request){
 
@@ -174,5 +176,4 @@ public class RouteConfig {
                 .header("X-User-Role", authorities)
                 .build();
     }
-
 }

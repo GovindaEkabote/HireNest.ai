@@ -8,6 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="job-portal-common" />
+        <module name="hirenest-ai-service" />
         <module name="hirenest-ai-api-gateway" />
         <module name="hirenest-ai-user-service" />
         <module name="hirenest-ai-config-server" />
@@ -41,6 +42,7 @@
       <module name="hirenest-ai-job-portal-service" options="-parameters" />
       <module name="hirenest-ai-job-service" options="-parameters" />
       <module name="hirenest-ai-resume-service" options="-parameters" />
+      <module name="hirenest-ai-service" options="-parameters" />
       <module name="hirenest-ai-service-registry" options="-parameters" />
       <module name="hirenest-ai-user-service" options="-parameters" />
       <module name="job-portal-common" options="-parameters" />
