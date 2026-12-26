@@ -70,6 +70,11 @@ public class ResumeAiServices {
         """;
 
     public AiTextResponse generateProfessionalSummary(ResumeSummaryRequest request) throws Exception {
+        System.out.println("GENERATE SUMMARY SERVICE EXECUTED");
+        System.out.println("TARGET JOB: " + request.getTargetJobTitle());
+        System.out.println("EXPERIENCE: " + request.getYearOfExperience());
+        System.out.println("SKILLS: " + request.getSkills());
+
         String experiences = request.getWorkExperiences() != null
                 ? request.getWorkExperiences().stream()
                 .map(e -> e.getJobTitle() + " at " + e.getCompany()
@@ -248,37 +253,55 @@ public class ResumeAiServices {
         return geminiClient.generateJson(INSTRUCTOR_PROMPT,prompt, CareerFeedbackResponse.class);
     }
 
-    public ResumeImprovementResponse getResumeImprovementTips(ResumeImprovementRequest request) throws Exception {
-        String prompt= """
-                Analyze this resume and provide specific, actionable improvement suggestions.
-                
-                Target Job Title: %s
-                
-                Resume Content:
-                %s
-                
-                {
-                    "overallScore": 72,
-                    "improvements": [
-                        {
-                            "section": "Summary or Experience or Skills or Education or General",
-                            "issue": "What is wrong with this section",
-                            "suggestion": "How to improve this section"
-                        }
-                    ],
-                    "strengths": ["what is already good about this resume"],
-                    "summary": "2-sentence overall assessment"
-                }
-                
-                Provide 4-6 specific improvements. Score should be 0-100.
-                """.formatted(
-                        request.getResumeContent() != null
-                ? request.getTargetJobTitle() : "Not Specifies",
+    public ResumeImprovementResponse getResumeImprovementTips(
+            ResumeImprovementRequest request
+    ) throws Exception {
+
+        String prompt = """
+            Analyze this resume and provide specific, actionable improvement suggestions.
+
+            Target Job Title: %s
+
+            Resume Content:
+            %s
+
+            Return JSON in exactly this structure:
+
+            {
+                "overallScore": 72,
+                "improvements": [
+                    {
+                        "section": "Experience",
+                        "issue": "Describe the issue",
+                        "suggestion": "Provide an actionable suggestion",
+                        "priority": "HIGH"
+                    }
+                ],
+                "strengths": [
+                    "Describe resume strengths"
+                ],
+                "summary": "Two-sentence overall assessment"
+            }
+
+            Requirements:
+            - Provide 4-6 specific improvements.
+            - Score must be between 0 and 100.
+            - Priority must be HIGH, MEDIUM, or LOW.
+            - Never return null for improvements or strengths.
+            - Consider the target job title.
+            - Do not invent qualifications or achievements.
+            - Return valid JSON only.
+            """.formatted(
+                request.getTargetJobTitle() != null
+                        ? request.getTargetJobTitle()
+                        : "Not Specified",
                 request.getResumeContent()
         );
-        return geminiClient.generateJson(
-                INSTRUCTOR_PROMPT,prompt,ResumeImprovementResponse.class
 
+        return geminiClient.generateJson(
+                INSTRUCTOR_PROMPT,
+                prompt,
+                ResumeImprovementResponse.class
         );
     }
 

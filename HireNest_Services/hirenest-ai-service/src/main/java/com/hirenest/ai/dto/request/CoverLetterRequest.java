@@ -7,7 +7,6 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-@Builder
 public class CoverLetterRequest {
 
     @NotBlank(message = "Job title is required")

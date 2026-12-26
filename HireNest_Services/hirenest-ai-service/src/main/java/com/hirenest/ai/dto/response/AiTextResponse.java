@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 public class AiTextResponse {
 
     private String content;
-    private LocalDateTime generatedAtl = LocalDateTime.now();
+    @Builder.Default
+    private LocalDateTime generatedAt = LocalDateTime.now();
 
 }

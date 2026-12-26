@@ -126,7 +126,7 @@ public class RouteConfig {
                                 .or(RequestPredicates.path("/api/v1/{resumeId}/education/**"))
                                 .or(RequestPredicates.path("/api/v1/{resumeId}/language/**"))
                                 .or(RequestPredicates.path("/api/v1/{resumeId}/project/**"))
-                                .or(RequestPredicates.path("/api/v1/resume/**"))
+//                                .or(RequestPredicates.path("/api/v1/resume/**"))
                                 .or(RequestPredicates.path("/api/v1/{resumeId}/resume-skill/**"))
                                 .or(RequestPredicates.path("/api/v1/{resumeId}/work-experience/**")),
                         HandlerFunctions.http())
@@ -140,7 +140,9 @@ public class RouteConfig {
         return GatewayRouterFunctions
                 .route("ai-routes")
                 .route(RequestPredicates.path("/api/v1/ai/**")
-                                .or(RequestPredicates.path("/api/v1/resume/**")),
+                                .or(RequestPredicates.path("/api/v1/ai/resume/**"))
+                                .or(RequestPredicates.path("/api/v1/ai-job/**"))
+                                .or(RequestPredicates.path("/api/v1/ai/application/**")),
                         HandlerFunctions.http())
                 .filter(LoadBalancerFilterFunctions.lb("HIRENEST-AI-SERVICE"))
                 .before(this::jwtAuthFilter)

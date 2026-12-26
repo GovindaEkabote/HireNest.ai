@@ -15,7 +15,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/v1/resume")
+@RequestMapping("/api/v1/ai/resume")
 @RequiredArgsConstructor
 public class ResumeAiController {
 
@@ -23,8 +23,10 @@ public class ResumeAiController {
 
     @PostMapping("/summary")
     public ResponseEntity<AiTextResponse> generateSummary(
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
             @RequestBody ResumeSummaryRequest request
             ) throws Exception {
+
         AiTextResponse response = resumeAiServices.generateProfessionalSummary(request);
         return ResponseEntity.ok(response);
     }

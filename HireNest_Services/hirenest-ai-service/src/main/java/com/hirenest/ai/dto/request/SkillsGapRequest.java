@@ -1,13 +1,11 @@
 package com.hirenest.ai.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
-import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-@Builder
 public class SkillsGapRequest {
 
     @NotBlank(message = "Job title is required")

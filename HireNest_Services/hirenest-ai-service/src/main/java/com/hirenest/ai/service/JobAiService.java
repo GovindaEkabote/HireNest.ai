@@ -17,7 +17,7 @@ public class JobAiService {
     private final JobAiPrompts jobAiPrompts;
 
     public AiTextResponse generateJobDescription(JobDescriptionRequest request) throws Exception {
-        String prompt = JobAiPrompts.GENERATE_JOB_DESCRIPTION
+        String prompt = jobAiPrompts.GENERATE_JOB_DESCRIPTION
                 .formatted(request.getTitle(),
                         request.getSkills() != null
                                 ? String.join(", ", request.getSkills())
@@ -40,26 +40,26 @@ public class JobAiService {
                 );
         return AiTextResponse.builder()
                 .content(geminiClient.generateText(
-                        JobAiPrompts.SYSTEM_PROMPT,
+                        jobAiPrompts.SYSTEM_PROMPT,
                         prompt
                 ))
                 .build();
     }
 
     public AiTextResponse generateJobRequirements(String title, String category) throws Exception {
-        String prompt = JobAiPrompts.GENERATE_JOB_REQUIREMENTS.formatted(
+        String prompt = jobAiPrompts.GENERATE_JOB_REQUIREMENTS.formatted(
             title, category
         );
         return AiTextResponse.builder()
                 .content(geminiClient.generateText(
-                        JobAiPrompts.SYSTEM_PROMPT,
+                        jobAiPrompts.SYSTEM_PROMPT,
                         prompt
                 ))
                 .build();
     }
 
     public SalaryRangeResponses suggestSalaryRange(SalaryRangeRequest request) throws Exception {
-        String prompt = JobAiPrompts.SUGGEST_SALARY_RANGE
+        String prompt = jobAiPrompts.SUGGEST_SALARY_RANGE
                 .formatted(
                         request.getTitle(),
                         request.getSkills() != null
@@ -76,27 +76,27 @@ public class JobAiService {
                                 : "India"
                 );
         return geminiClient.generateJson(
-                JobAiPrompts.SYSTEM_PROMPT,
+                jobAiPrompts.SYSTEM_PROMPT,
                 prompt,
                 SalaryRangeResponses.class
         );
     }
 
     public AiTextResponse generateJobResponsibilities(String title, String category ) throws Exception {
-        String prompt = JobAiPrompts.GENERATE_JOB_RESPONSIBILITIES.formatted(
+        String prompt = jobAiPrompts.GENERATE_JOB_RESPONSIBILITIES.formatted(
             title, category
         );
 
         return AiTextResponse.builder()
                 .content(geminiClient.generateText(
-                        JobAiPrompts.SYSTEM_PROMPT,
+                        jobAiPrompts.SYSTEM_PROMPT,
                         prompt
                 ))
                 .build();
     }
 
     public AiTextResponse generateJobBenefits(String title, String category, String jobType) throws Exception {
-        String prompt = JobAiPrompts.GENERATE_JOB_BENEFITS
+        String prompt = jobAiPrompts.GENERATE_JOB_BENEFITS
                 .formatted(
                         title,
                         category != null ? category : "General",
@@ -106,7 +106,7 @@ public class JobAiService {
         return AiTextResponse.builder()
                 .content(
                         geminiClient.generateText(
-                                JobAiPrompts.SYSTEM_PROMPT,
+                                jobAiPrompts.SYSTEM_PROMPT,
                                 prompt
                         )
                 )
@@ -114,7 +114,7 @@ public class JobAiService {
     }
 
     public AiTextResponse generateSkillsForJobs(String jobTitle, String description) throws Exception{
-        String prompt = JobAiPrompts.GENERATE_SKILLS_FOR_JOB
+        String prompt = jobAiPrompts.GENERATE_SKILLS_FOR_JOB
                 .formatted(
                         jobTitle,
                         description
@@ -123,7 +123,7 @@ public class JobAiService {
         return AiTextResponse.builder()
                 .content(
                         geminiClient.generateText(
-                                JobAiPrompts.SYSTEM_PROMPT,
+                                jobAiPrompts.SYSTEM_PROMPT,
                                 prompt
                         )
                 )

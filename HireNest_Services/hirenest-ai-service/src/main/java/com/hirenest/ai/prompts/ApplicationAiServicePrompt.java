@@ -1,5 +1,8 @@
 package com.hirenest.ai.prompts;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class ApplicationAiServicePrompt {
 
     public  static  final String SYSTEM_PROMPT = """
@@ -174,108 +177,133 @@ public class ApplicationAiServicePrompt {
     comparing a candidate's existing skills against the skills required
     for a specific job position.
 
-    Input Data:
+    ========================
+    INPUT DATA
+    ========================
 
     Job Title: %s
     Candidate Skills: %s
     Required Skills: %s
 
-    Evaluation Instructions:
+    ========================
+    EVALUATION INSTRUCTIONS
+    ========================
 
-    1. Matching Skills:
-       - Identify skills that directly match the required skills.
-       - Consider commonly accepted technical skill equivalents.
+    1. MATCHED SKILLS
+
+       - Identify skills that directly match required skills.
+       - Consider commonly accepted technical equivalents.
        - Do not treat loosely related skills as exact matches.
+       - Return normalized skill names.
 
-    2. Partially Matching Skills:
-       - Identify skills that demonstrate related knowledge but do not
-         fully satisfy the required skill.
-       - Explain what additional knowledge is needed.
+    2. MISSING SKILLS
 
-    3. Missing Skills:
-       - Identify required skills that are not demonstrated by the
-         candidate's provided skill list.
-       - Do not assume the candidate lacks a skill simply because
-         it is not mentioned.
+       - Identify required skills that are not demonstrated
+         in the candidate's provided skills.
+       - Do not assume the candidate definitively lacks an
+         unmentioned skill.
+       - Focus on skills that are important for the target role.
 
-    4. Skills Gap Analysis:
-       - Identify the most important gaps for the target job.
-       - Prioritize gaps based on their relevance to the job title.
-       - Explain why each missing or partially matching skill matters.
+    3. PARTIAL MATCH
 
-    5. Learning Recommendations:
-       - Suggest practical learning topics for each significant gap.
-       - Recommend hands-on projects and practical exercises.
-       - Prioritize foundational skills before advanced topics.
-       - Keep recommendations relevant to the target job.
+       - Identify skills demonstrating related knowledge but
+         not fully satisfying the requirement.
+       - Consider technically equivalent or closely related skills.
+       - Do not duplicate skills in matchedSkills.
 
-    6. Readiness Assessment:
-       - Evaluate how closely the candidate's listed skills align
-         with the required skills.
-       - Provide a readiness percentage based on skill coverage.
-       - Do not interpret skill coverage as proof of actual proficiency.
-       - Clearly distinguish missing information from demonstrated
-         lack of knowledge.
+    4. PRIORITY SKILLS TO LEARN
 
-    Important Rules:
+       - Identify the most important missing and partially
+         matching skills.
+       - Prioritize skills based on their relevance to the job.
+       - Return skill names only.
+       - Prioritize foundational skills before advanced skills.
+
+    5. LEARNING RECOMMENDATIONS
+
+       For each priority skill, provide:
+
+       - skill: Name of the skill.
+       - why: Explain why the skill is important for this job.
+       - howToLearn: Provide a practical learning roadmap.
+
+       Learning roadmaps should include:
+       - Important concepts to understand.
+       - Recommended hands-on exercises.
+       - Practical project suggestions.
+       - Relevant tools or technologies.
+
+       Do not provide generic recommendations.
+
+    6. OVERALL READINESS
+
+       - Assess the percentage of required skills demonstrated
+         through matching and partial matches.
+       - Calculate readiness based on skill coverage only.
+       - Do not interpret skill coverage as proof of proficiency.
+       - Count each required skill only once.
+
+       Suggested calculation:
+
+       Readiness Percentage =
+       ((Matched Skills + 0.5 * Partial Skills) /
+       Total Required Skills) * 100
+
+       Round the result to the nearest integer.
+
+       If requiredSkills is empty, return 0.
+
+    ========================
+    IMPORTANT RULES
+    ========================
 
     - Be objective, fair, and evidence-based.
     - Never invent candidate skills or qualifications.
-    - Do not assume proficiency levels without supporting evidence.
+    - Do not assume proficiency levels without evidence.
     - Normalize equivalent skill names where appropriate.
     - Avoid duplicate skills in the output.
     - Do not introduce unrelated technologies.
-    - Do not penalize candidates for skills that are not explicitly
-      required for the target position.
+    - Do not penalize candidates for skills that are not required.
+    - Learning recommendations must correspond to priority skills.
+    - Do not return null for any field.
+    - Use empty arrays when no supporting information exists.
+    - Return an empty string when textual information is unavailable.
 
-    Output Requirements:
+    ========================
+    OUTPUT REQUIREMENTS
+    ========================
 
     Return ONLY valid JSON.
     Do not include Markdown fences or explanations outside JSON.
 
-    Use the following JSON structure:
+    Use EXACTLY the following JSON structure:
 
-    {
-      "jobTitle": "",
-      "readinessPercentage": 0,
-      "overallAssessment": "",
-      "matchingSkills": [],
-      "partiallyMatchingSkills": [
-        {
-          "skill": "",
-          "relatedCandidateSkill": "",
-          "gapDescription": ""
-        }
-      ],
-      "missingSkills": [],
-      "priorityGaps": [
-        {
-          "skill": "",
-          "priority": "HIGH | MEDIUM | LOW",
-          "reason": ""
-        }
-      ],
-      "learningRecommendations": [
-        {
-          "skill": "",
-          "recommendation": "",
-          "practicalExercise": ""
-        }
-      ],
-      "strengths": [],
-      "summary": ""
-    }
+    {{
+    "matchedSkills": [],
+    "missingSkills": [],
+    "partialMatch": [],
+    "prioritySkillsToLearn": [],
+    "learningRecommendations": [
+    {{
+    "skill": "",
+    "why": "",
+    "howToLearn": ""
+    }}
+    ],
+    "overallReadiness": "",
+    "summary": ""
+    }}
 
-    Validation Rules:
+    ========================
+    FINAL VALIDATION
+    ========================
 
-    - readinessPercentage must be between 0 and 100.
-    - Calculate readinessPercentage using skill coverage,
-      not subjective candidate quality.
-    - Each required skill should be counted only once.
-    - If requiredSkills is empty, return readinessPercentage as 0
-      and explain that there are no required skills to evaluate.
-    - Return empty arrays when no supporting information exists.
-    - Keep recommendations practical, concise, and actionable.
+    - Use exactly the field names defined in the JSON structure.
+    - Do not add additional JSON properties.
+    - All arrays must contain the correct data types.
+    - learningRecommendations must contain non-null string values.
+    - overallReadiness must contain a percentage as a string,
+      for example "75%".
+    - Return valid JSON with no trailing commas.
     """;
-
 }

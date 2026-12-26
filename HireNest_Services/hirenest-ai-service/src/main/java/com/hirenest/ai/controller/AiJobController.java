@@ -52,7 +52,7 @@ public class AiJobController {
         return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/generate-job")
+    @PostMapping("/generate-benifits")
     public ResponseEntity<AiTextResponse> generateJobBenefits(
             @RequestParam String title,
             @RequestParam(required = false) String category,

@@ -1,8 +1,9 @@
 package com.hirenest.ai.prompts;
 
 import lombok.NoArgsConstructor;
+import org.springframework.stereotype.Component;
 
-@NoArgsConstructor
+@Component
 public class JobAiPrompts {
 
     public static final String SYSTEM_PROMPT= """
