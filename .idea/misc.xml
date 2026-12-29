@@ -16,6 +16,7 @@
         <option value="$PROJECT_DIR$/HireNest_Cloud/hirenest-ai-config-server/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Cloud/hirenest-ai-api-gateway/pom.xml" />
         <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-service/pom.xml" />
+        <option value="$PROJECT_DIR$/HireNest_Services/hirenest-ai-user-service/pom.xml" />
       </list>
     </option>
   </component>

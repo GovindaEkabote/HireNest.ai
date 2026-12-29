@@ -1,6 +1,5 @@
 spring:
   application:
     name: hirenest-ai-company-service
-
   config:
-    import: configserver:http://localhost:8888
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"

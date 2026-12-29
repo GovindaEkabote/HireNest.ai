@@ -3,7 +3,7 @@ spring:
     name: hirenest-ai-service
 
   config:
-    import: configserver:http://localhost:8888
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888}"
 
   # Google Gemini configuration
   ai:
@@ -20,3 +20,18 @@ spring:
             model: gemini-embedding-001
             task-type: RETRIEVAL_DOCUMENT
             dimensions: 768
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+  endpoint:
+    health:
+      show-details: always
+
+  prometheus:
+    metrics:
+      export:
+        enabled: true

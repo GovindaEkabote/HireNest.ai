@@ -37,7 +37,9 @@ public class SecurityConfig {
                                         "/api/v1/auth/**",
                                         "/api/v1/user/**",
                                         "/v3/api-docs/**",
-                                        "/swagger-ui/**"
+                                        "/swagger-ui/**",
+                                        "/actuator/health",
+                                        "/actuator/**"
                                 ).permitAll()
                                 .requestMatchers("/api/users/email/**").permitAll()
                                 .anyRequest().authenticated()

@@ -1,5 +1,6 @@
 package com.hirenest.ai.service.impl;
 
+import com.hirenest.ai.config.LoggedInUsersMetrics;
 import com.hirenest.ai.config.SecurityConfig;
 import com.hirenest.ai.domain.UserRole;
 import com.hirenest.ai.domain.UserStatus;
@@ -37,6 +38,7 @@ public class AuthServiceImpl implements AuthService {
     private final AuthenticationManager authenticationManager;
     private final RefreshTokenService refreshTokenService;
     private final CustomUserDetailsService customUserDetailsService;
+    private final LoggedInUsersMetrics loggedInUsersMetrics;
 
     @Override
     public AuthResponse signup(SignupRequest request) {
@@ -86,7 +88,7 @@ public class AuthServiceImpl implements AuthService {
                         )
                 );
 
-
+        loggedInUsersMetrics.userLoggedIn();
         User user = userRepository.findByEmail(request.getEmail());
         String token = jwtProvider.generateToken(authentication, user.getId());
         String refreshToken = refreshTokenService.createRefreshToken(user);
